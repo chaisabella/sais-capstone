@@ -165,4 +165,89 @@ cat("\nNOTE. Descriptive only, and every figure is a 5-year ACS estimate with\n"
     "A high private share can mean affluent households opting out or modest-\n",
     "income Catholic school attendance, which is why median income sits\n",
     "beside it. Nothing here identifies a causal effect.\n")
+
+# --- Figure 3: private-school share against car deprivation ---------------
+dir.create("figures", showWarnings = FALSE)
+CLE <- "#2a78d6"; DET <- "#eb6834"
+
+cle <- subset(a, county == "Cuyahoga (Cleveland)")
+det <- subset(a, county == "Wayne (Detroit)")
+
+xlim <- c(0, quantile(a$carless_pct, 0.98))
+ylim <- c(0, quantile(a$private_pct, 0.98))
+
+png("figures/fig3_school_gradient.png", width = 2000, height = 1400, res = 240)
+par(mar = c(4.5, 4.5, 2, 7), family = "sans")
+
+plot(NA, xlim = xlim, ylim = ylim, las = 1, bty = "n",
+     xlab = "Households without a vehicle (% of tract)",
+     ylab = "Children in private school (% of enrolled)")
+grid(col = "grey92", lty = 1)
+
+points(cle$carless_pct, cle$private_pct, pch = 16, cex = 0.5,
+       col = adjustcolor(CLE, alpha.f = 0.28))
+points(det$carless_pct, det$private_pct, pch = 16, cex = 0.5,
+       col = adjustcolor(DET, alpha.f = 0.28))
+
+fitline <- function(d, col, lab) {
+  m  <- lm(private_pct ~ carless_pct, data = d, weights = enrolled)
+  xs <- seq(xlim[1], xlim[2], length.out = 100)
+  ys <- predict(m, data.frame(carless_pct = xs))
+  lines(xs, ys, col = col, lwd = 3)
+  text(xlim[2], tail(ys, 1), paste0("  ", lab), col = col,
+       adj = 0, xpd = NA, cex = 0.85, font = 2)
+  m
+}
+m_cle <- fitline(cle, CLE, "Cuyahoga")
+m_det <- fitline(det, DET, "Wayne")
+
+dev.off()
+
+cat("\nFigure 3 slopes (weighted by enrolled children):\n",
+    " Cuyahoga:", round(coef(m_cle)[2], 3), "\n",
+    " Wayne:   ", round(coef(m_det)[2], 3), "\n")
+
+library(ggplot2); library(dplyr)
+
+q <- a |>
+  group_by(county) |>
+  mutate(qt = ntile(carless_pct, 4)) |>
+  group_by(county, qt) |>
+  summarise(private_pct = mean(private_pct),
+            med_income  = mean(med_income),
+            .groups = "drop")
+
+ends <- filter(q, qt %in% c(1, 4))
+labs_right <- filter(q, qt == 4)
+
+p_school <- ggplot(q, aes(qt, private_pct, colour = county, group = county)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  geom_text(data = ends, aes(label = sprintf("%.1f%%", private_pct)),
+            vjust = -1.2, size = 3.6, fontface = "bold", show.legend = FALSE) +
+  geom_text(data = labs_right,
+            aes(label = sub(" .*", "", county)), hjust = -0.25,
+            size = 3.8, fontface = "bold", show.legend = FALSE) +
+  scale_colour_manual(values = c("Cuyahoga (Cleveland)" = "#2a78d6",
+                                 "Wayne (Detroit)"      = "#eb6834")) +
+  scale_x_continuous(breaks = 1:4,
+                     labels = c("Q1\nfewest carless", "Q2", "Q3",
+                                "Q4\nmost carless"),
+                     expand = expansion(mult = c(0.08, 0.22))) +
+  scale_y_continuous(limits = c(0, 32), expand = expansion(mult = c(0, 0.05))) +
+  labs(x = NULL, y = "Children in private school (% of enrolled)",
+       title = "Private schooling by neighborhood car access",
+       subtitle = paste("Census tracts grouped into quartiles within each county.",
+                        "ACS 2019-2023.\nAcross these quartiles median tract income",
+                        "falls from about $104,000 to $35,000 in Cuyahoga\nand from",
+                        "$97,000 to $35,000 in Wayne.")) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none",
+        panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(),
+        plot.title = element_text(face = "bold", size = 13))
+
+p_school
+ggsave("figures/fig4_school_quartiles.png", p_school,
+       width = 7.5, height = 5, dpi = 300)
 sink(); close(out)
