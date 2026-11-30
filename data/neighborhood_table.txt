@@ -6,45 +6,27 @@ gradients and not of levels between two differently composed counties.
 
 --- by quartile of private school share (q1 lowest) ---
 
-               county q tracts private_pct carless_pct vacancy_pct med_income
- Cuyahoga (Cleveland) 1    100         8.0        15.0        11.2      56160
- Cuyahoga (Cleveland) 2    100        18.6        12.4        10.2      70270
- Cuyahoga (Cleveland) 3    100        28.4        10.8         9.8      69088
- Cuyahoga (Cleveland) 4    100        48.0        12.1        10.2      77209
-      Wayne (Detroit) 1    136         2.5        17.9        17.8      44554
-      Wayne (Detroit) 2    136         8.3        12.3        12.1      60044
-      Wayne (Detroit) 3    135        14.1        10.2        11.0      69806
-      Wayne (Detroit) 4    135        25.7         9.9        12.4      78901
- med_value
-    133703
-    180625
-    190842
-    208981
-     99981
-    154260
-    189698
-    226559
+               county q tracts private_pct carless_pct vacancy_pct med_income med_value
+ Cuyahoga (Cleveland) 1    100         8.0        15.0        11.2      56160    133703
+ Cuyahoga (Cleveland) 2    100        18.6        12.4        10.2      70270    180625
+ Cuyahoga (Cleveland) 3    100        28.4        10.8         9.8      69088    190842
+ Cuyahoga (Cleveland) 4    100        48.0        12.1        10.2      77209    208981
+      Wayne (Detroit) 1    136         2.5        17.9        17.8      44554     99981
+      Wayne (Detroit) 2    136         8.3        12.3        12.1      60044    154260
+      Wayne (Detroit) 3    135        14.1        10.2        11.0      69806    189698
+      Wayne (Detroit) 4    135        25.7         9.9        12.4      78901    226559
 
 --- by quartile of households without a vehicle (q1 lowest) ---
 
-               county q tracts private_pct carless_pct vacancy_pct med_income
- Cuyahoga (Cleveland) 1    100        28.5         1.8         5.1     104484
- Cuyahoga (Cleveland) 2    100        25.2         6.0         6.9      75502
- Cuyahoga (Cleveland) 3    100        24.7        12.5        12.3      57684
- Cuyahoga (Cleveland) 4    100        24.7        30.1        17.2      35057
-      Wayne (Detroit) 1    136        15.7         1.9         4.9      96557
-      Wayne (Detroit) 2    136        13.6         6.3         8.0      71715
-      Wayne (Detroit) 3    135        10.9        13.9        16.3      49073
-      Wayne (Detroit) 4    135        10.3        28.3        24.3      35488
- med_value
-    255776
-    199631
-    148957
-    109787
-    259512
-    188569
-    117971
-    103009
+               county q tracts private_pct carless_pct vacancy_pct med_income med_value
+ Cuyahoga (Cleveland) 1    100        28.5         1.8         5.1     104484    255776
+ Cuyahoga (Cleveland) 2    100        25.2         6.0         6.9      75502    199631
+ Cuyahoga (Cleveland) 3    100        24.7        12.5        12.3      57684    148957
+ Cuyahoga (Cleveland) 4    100        24.7        30.1        17.2      35057    109787
+      Wayne (Detroit) 1    136        15.7         1.9         4.9      96557    259512
+      Wayne (Detroit) 2    136        13.6         6.3         8.0      71715    188569
+      Wayne (Detroit) 3    135        10.9        13.9        16.3      49073    117971
+      Wayne (Detroit) 4    135        10.3        28.3        24.3      35488    103009
 
 --- correlations within each county ---
                county   n private_vs_carless private_vs_value carless_vs_value
@@ -59,3 +41,9 @@ NOTE. Descriptive only, and every figure is a 5-year ACS estimate with
  A high private share can mean affluent households opting out or modest-
  income Catholic school attendance, which is why median income sits
  beside it. Nothing here identifies a causal effect.
+RStudioGD 
+        2 
+
+Figure 3 slopes (weighted by enrolled children):
+  Cuyahoga: 0.063 
+  Wayne:    -0.238 
