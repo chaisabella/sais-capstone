@@ -1,6 +1,8 @@
 ﻿data/*
 !data/.gitkeep
 !data/*.md
+!data/tracts_cle_det.csv
+!data/neighborhood_table.txt
 interviews/
 Word/~$*
 .env
