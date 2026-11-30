@@ -1,9 +1,3 @@
-# Sources
-
-Every figure cited in the paper, with where it came from. `key_figures.csv`
-holds the same information in machine-readable form, including a
-`verification_status` column. See `METHODS.md` for how the dataset was
-constructed, what is reproducible from source, and what was compiled by hand.
 
 ## Academic literature
 
@@ -61,21 +55,3 @@ constructed, what is reproducible from source, and what was compiled by hand.
 - WDET. 2020. "Detroit's 'Live Midtown' Relocation Incentive Program Revisited 10 Years Later." March 6.
   <https://wdet.org/2020/03/06/detroits-live-midtown-relocation-incentive-program-revisited-10-years-later/>
 
-## Outstanding verification
-
-Three figures in `key_figures.csv` are not yet confirmed against a primary source:
-
-1. Cleveland city population for 1970 and 2020. Taken from a compilation of
-   decennial census figures; pull directly from census.gov.
-2. Cleveland share of households without a vehicle. Currently a journalistic
-   "about a quarter." The exact figure is in ACS table B08201.
-3. Detroit city population for 2010 and 2020. Reported in BridgeDetroit citing
-   the decennial census; confirm at source.
-
-Two further items to check before final submission:
-
-- A Year 7 evaluation of the Greater University Circle Initiative exists. The
-  figures here come from Year 6.
-- Anna Clark's full report on Live Midtown for Detour Detroit contains
-  participant and spending figures not captured here; the WDET piece quotes it
-  secondhand.
