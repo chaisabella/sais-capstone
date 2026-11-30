@@ -1,14 +1,4 @@
-# How this dataset was built
 
-This paper uses no original survey or administrative data. Every figure comes
-from a published source listed in `SOURCES.md`. This file records how those
-figures got into `manufacturing_employment.csv` and `key_figures.csv`, so the
-provenance of each number is auditable.
-
-## What was and was not automated
-
-Nothing here was scraped. The two files were built in different ways, and the
-difference matters for how much you should trust each.
 
 **`manufacturing_employment.csv` is reproducible from source.** Run:
 
