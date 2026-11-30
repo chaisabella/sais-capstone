@@ -41,8 +41,6 @@ NOTE. Descriptive only, and every figure is a 5-year ACS estimate with
  A high private share can mean affluent households opting out or modest-
  income Catholic school attendance, which is why median income sits
  beside it. Nothing here identifies a causal effect.
-RStudioGD 
-        2 
 
 Figure 3 slopes (weighted by enrolled children):
   Cuyahoga: 0.063 

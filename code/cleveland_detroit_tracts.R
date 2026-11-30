@@ -167,7 +167,7 @@ cat("\nNOTE. Descriptive only, and every figure is a 5-year ACS estimate with\n"
     "beside it. Nothing here identifies a causal effect.\n")
 
 # --- Figure 3: private-school share against car deprivation ---------------
-dir.create("figures", showWarnings = FALSE)
+dir.create("graphs", showWarnings = FALSE)
 CLE <- "#2a78d6"; DET <- "#eb6834"
 
 cle <- subset(a, county == "Cuyahoga (Cleveland)")
@@ -176,7 +176,7 @@ det <- subset(a, county == "Wayne (Detroit)")
 xlim <- c(0, quantile(a$carless_pct, 0.98))
 ylim <- c(0, quantile(a$private_pct, 0.98))
 
-png("figures/fig3_school_gradient.png", width = 2000, height = 1400, res = 240)
+png("graphs/fig3_school_gradient.png", width = 2000, height = 1400, res = 240)
 par(mar = c(4.5, 4.5, 2, 7), family = "sans")
 
 plot(NA, xlim = xlim, ylim = ylim, las = 1, bty = "n",
@@ -248,6 +248,6 @@ p_school <- ggplot(q, aes(qt, private_pct, colour = county, group = county)) +
         plot.title = element_text(face = "bold", size = 13))
 
 p_school
-ggsave("figures/fig4_school_quartiles.png", p_school,
+ggsave("graphs/fig4_school_quartiles.png", p_school,
        width = 7.5, height = 5, dpi = 300)
 sink(); close(out)
